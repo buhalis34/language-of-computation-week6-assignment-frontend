@@ -38,8 +38,19 @@ function errorMessage(data) {
   return "Something went wrong";
 }
 
+// The backend sends two kinds of dates:
+//   "2026-12-22"                 a plain date (due dates)
+//   "2026-12-09T01:30:03.857914" a time in UTC, but without the "Z" at the end
+// Read each one correctly so it shows the right day in the user's time zone.
 export function formatDate(value) {
-  return new Date(value).toLocaleDateString(undefined, {
+  let date;
+  if (value.length === 10) {
+    const [year, month, day] = value.split("-").map(Number);
+    date = new Date(year, month - 1, day);
+  } else {
+    date = new Date(value.endsWith("Z") ? value : value + "Z");
+  }
+  return date.toLocaleDateString(undefined, {
     year: "numeric",
     month: "short",
     day: "numeric",
