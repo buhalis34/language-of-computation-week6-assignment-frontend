@@ -309,3 +309,13 @@ tr:last-child td {
     align-items: flex-start;
   }
 }
+
+/* Buttons in the last column of a table */
+.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions .button + .button {
+  margin-left: 6px;
+}
